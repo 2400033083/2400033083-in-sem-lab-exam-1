@@ -1,0 +1,48 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Link, Outlet, Navigate } from "react-router-dom";
+
+// Dashboard component (Parent)
+function Dashboard() {
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h2>Dashboard</h2>
+      <nav>
+        <Link to="profile" style={{ marginRight: "15px" }}>Profile</Link>
+        <Link to="settings">Settings</Link>
+      </nav>
+      <hr />
+      {/* Outlet renders the nested routes here */}
+      <Outlet />
+    </div>
+  );
+}
+
+// Child components
+function Profile() {
+  return <h3>Profile Page</h3>;
+}
+
+function Settings() {
+  return <h3>Settings Page</h3>;
+}
+
+// App component with routing
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Redirect from / to /dashboard */}
+        <Route path="/" element={<Navigate to="/dashboard" />} />
+
+        {/* Parent route */}
+        <Route path="/dashboard" element={<Dashboard />}>
+          {/* Nested routes */}
+          <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
